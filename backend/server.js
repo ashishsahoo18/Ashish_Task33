@@ -10,6 +10,8 @@ const express = require("express");
 const cors = require("cors");
 
 const connectDB = require("./config/db");
+const taskRoutes = require("./routes/taskRoutes");
+const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -21,6 +23,11 @@ app.get("/", (req, res) => {
         message: "To-Do List API is running successfully!"
     });
 });
+
+app.use("/api/tasks", taskRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 

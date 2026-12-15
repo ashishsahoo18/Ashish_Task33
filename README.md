@@ -1,51 +1,29 @@
 # Task 33 – MERN Stack To-Do List Application
 
-A full-stack To-Do List application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js). The application allows users to create, view, update, delete, search, and manage their daily tasks.
-
-## Project Overview
-
-This project was developed as part of Task 33 to demonstrate full-stack web development using the MERN stack.
-
-The application uses a React frontend, an Express and Node.js backend, and MongoDB for persistent data storage.
+A full-stack To-Do List application built using the MERN stack (MongoDB, Express.js, React.js with Vite, and Node.js). The application follows the **Controller → Service → Routes** backend architecture and integrates a responsive React + Axios frontend with MongoDB Atlas.
 
 ## Features
 
-- Create new tasks.
-- View all available tasks.
-- Update existing task details.
-- Delete tasks.
-- Mark tasks as completed or pending.
-- Search tasks by title.
-- Store tasks in MongoDB.
-- RESTful API integration.
-- Responsive user interface.
+- Create new tasks with title and optional description (with Mongoose schema validation)
+- View all tasks persisted in MongoDB Atlas
+- Edit existing task title and description
+- Delete tasks
+- Mark tasks as completed or pending (status toggle)
+- Search tasks by title or description and filter by status (`All`, `Pending`, `Completed`)
+- Loading indicators, empty states, and clear error feedback in the UI
+- Structured REST API with centralized error handling and proper HTTP status codes
 
-## Technologies Used
+## Tech Stack
 
 ### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
+- React 19 (Vite)
 - Axios
+- HTML5 & CSS3
 
 ### Backend
-- Node.js
-- Express.js
-- Mongoose
-- REST API
-- dotenv
-- CORS
-
-### Database
-- MongoDB Atlas
-
-### Development Tools
-- Visual Studio Code
-- Postman
-- Git
-- GitHub
-- npm
+- Node.js & Express 5 (CommonJS)
+- Mongoose (MongoDB Atlas)
+- dotenv & cors
 
 ## Project Structure
 
@@ -56,25 +34,39 @@ Ashish_Task33/
 │   ├── config/
 │   │   └── db.js
 │   ├── controllers/
+│   │   └── taskController.js
 │   ├── middleware/
+│   │   └── errorHandler.js
 │   ├── models/
+│   │   └── Task.js
 │   ├── routes/
+│   │   └── taskRoutes.js
 │   ├── services/
-│   ├── .env
-│   ├── .gitignore
+│   │   └── taskService.js
+│   ├── .env.example
 │   ├── package.json
 │   └── server.js
 │
 ├── frontend/
-│   ├── public/
 │   ├── src/
+│   │   ├── components/
+│   │   │   ├── SearchFilterBar.jsx
+│   │   │   ├── TaskForm.jsx
+│   │   │   ├── TaskItem.jsx
+│   │   │   └── TaskList.jsx
+│   │   ├── services/
+│   │   │   └── taskApi.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── index.html
 │   ├── package.json
-│   └── ...
+│   └── vite.config.js
 │
+├── .gitignore
 └── README.md
 ```
-
-*The structure above is illustrative. Adjust it to match your actual project files.*
 
 ## Installation and Setup
 
@@ -82,109 +74,107 @@ Ashish_Task33/
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd Ashish_Task33
 ```
 
-### 3. Backend Setup
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend directory:
+Create a `.env` file inside `backend/` (see `backend/.env.example`):
 
 ```env
 PORT=5000
 MONGO_URL=your_mongodb_atlas_connection_string
 ```
 
-Replace the placeholder with your actual MongoDB Atlas connection string.
-
-### 4. Start the Backend
+Start the backend development server:
 
 ```bash
 npm run dev
 ```
 
-The backend server should run on:
+The backend API runs on `http://localhost:5000`.
 
-```text
-http://localhost:5000
-```
+### 3. Frontend Setup
 
-### 5. Frontend Setup
-
-Open another terminal:
+Open a second terminal:
 
 ```bash
 cd frontend
 npm install
+```
+
+Optionally create `frontend/.env` (see `frontend/.env.example`; defaults to `http://localhost:5000/api`):
+
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
+
+Start the Vite dev server:
+
+```bash
 npm run dev
 ```
 
-Open the local frontend URL displayed in your terminal.
+Open the local URL shown in the terminal (typically `http://localhost:5173`).
 
-## API Endpoints
+## API Documentation
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/tasks` | Retrieve all tasks |
-| GET | `/api/tasks/:id` | Retrieve a task by ID |
-| POST | `/api/tasks` | Create a new task |
-| PUT | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
-| PATCH | `/api/tasks/:id` | Update task status, if implemented |
+Base URL: `http://localhost:5000`
 
-*Verify these routes against your actual backend implementation before submission.*
+| Method | Endpoint | Description | Status Codes |
+|---|---|---|---|
+| `GET` | `/` | Health check | `200` |
+| `GET` | `/api/tasks` | Retrieve all tasks (optional `?search=...&status=all\|pending\|completed`) | `200`, `400` |
+| `GET` | `/api/tasks/search` | Search tasks by title or description (`?q=...`, optional `&status=...`) | `200`, `400` |
+| `GET` | `/api/tasks/:id` | Retrieve a single task by ID | `200`, `400`, `404` |
+| `POST` | `/api/tasks` | Create a new task (`{ title, description?, completed? }`) | `201`, `400` |
+| `PUT` | `/api/tasks/:id` | Update task fields (`{ title?, description?, completed? }`) | `200`, `400`, `404` |
+| `PATCH` | `/api/tasks/:id/status` | Update or toggle completion status (`{ completed?: boolean }`) | `200`, `400`, `404` |
+| `PATCH` | `/api/tasks/:id` | Alias to update or toggle completion status | `200`, `400`, `404` |
+| `DELETE` | `/api/tasks/:id` | Delete a task by ID | `200`, `400`, `404` |
 
-## Database
+### Example Request (`POST /api/tasks`)
 
-MongoDB Atlas is used to store task information.
+```json
+{
+  "title": "Submit Task 33",
+  "description": "Verify CRUD APIs and React UI"
+}
+```
 
-Each task can contain:
-- Title
-- Description
-- Completion status
-- Creation timestamp
-- Updated timestamp
+### Example Response (`201 Created`)
 
-## Testing
-
-The backend API can be tested using Postman.
-
-Test the following operations:
-
-1. Create a task using POST.
-2. Retrieve tasks using GET.
-3. Update a task using PUT.
-4. Change task completion status, if implemented.
-5. Delete a task using DELETE.
+```json
+{
+  "success": true,
+  "message": "Task created successfully",
+  "data": {
+    "_id": "66b000000000000000000001",
+    "title": "Submit Task 33",
+    "description": "Verify CRUD APIs and React UI",
+    "completed": false,
+    "createdAt": "2026-12-15T12:00:00.000Z",
+    "updatedAt": "2026-12-15T12:00:00.000Z"
+  }
+}
+```
 
 ## Environment Variables and Security
 
-- Keep database credentials inside `.env`.
-- Never upload `.env` to GitHub.
-- Include `.env.example` with placeholder values.
-- Add `.env` to `.gitignore`.
-- Never publish your MongoDB password or connection string.
+- Database credentials are stored in `backend/.env` and excluded from Git via `.gitignore`.
+- Use `backend/.env.example` and `frontend/.env.example` as templates with placeholder values only.
+- Never commit `.env` files, database passwords, or connection strings to GitHub.
 
 ## Author
 
 **Ashish Sahoo**
 
 GitHub: https://github.com/ashishsahoo18
-
-## Project Submission
-
-- GitHub Repository: [Add your repository link]
-- Live Frontend: [Add your deployment link]
-- Backend API: [Add your deployed backend URL]
 
 ## License
 
