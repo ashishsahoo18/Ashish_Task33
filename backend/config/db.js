@@ -19,7 +19,7 @@ const connectDB = async () => {
 
         console.log("MongoDB Connected Successfully!");
     } catch (error) {
-        console.error("MongoDB Connection Failed:");
+        console.error("MongoDB Connection Failed: Check Atlas IP Access List, credentials, and network/TLS settings.");
         console.error("Error name:", error.name || "Unknown");
         console.error("Error message:", error.message || "No error message");
         console.error("Cause:", error.cause?.message || "No cause message");
