@@ -1,3 +1,4 @@
+
 # Task 33 – MERN Stack To-Do List Application
 
 A full-stack To-Do List application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js). The application follows a three-tier backend architecture using Controllers, Services, and Routes, with a React frontend integrated through Axios and MongoDB Atlas for persistent data storage.
@@ -11,6 +12,7 @@ A full-stack To-Do List application built using the MERN stack (MongoDB, Express
 - Mark tasks as completed or pending.
 - Search tasks by title or description.
 - Filter tasks by status: All, Pending, and Completed.
+
 - Mongoose schema validation.
 - Loading indicators and empty states.
 - Error messages with retry functionality.
@@ -181,6 +183,8 @@ If your frontend configuration requires an environment variable, create `fronten
 VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
+In production on Vercel, `VITE_API_BASE_URL` is configured to point to the deployed Render API (`https://ashish-task33.onrender.com/api`).
+
 Start the frontend development server:
 
 ```bash
@@ -195,11 +199,8 @@ http://localhost:5173
 
 ## API Documentation
 
-**Base URL:**
-
-```text
-http://localhost:5000
-```
+**Local Base URL:** `http://localhost:5000`  
+**Production Base URL:** `https://ashish-task33.onrender.com`
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -327,31 +328,33 @@ GitHub: https://github.com/ashishsahoo18
 
 ## Deployment Configuration
 
-### Backend (Render — `ashish-task33-api`)
+### Backend (Render — `Ashish_Task33`)
 
+- **Live URL:** https://ashish-task33.onrender.com/
 - **Root Directory:** `backend`
 - **Runtime:** Node.js
 - **Build Command:** `npm install`
 - **Start Command:** `npm start`
 - **Environment Variables:**
   - `MONGO_URL`: MongoDB Atlas connection string (`Ashish_Task33` database)
-  - `CLIENT_URL`: Deployed Vercel frontend URL (for CORS allowlisting)
+  - `CLIENT_URL`: `https://ashish-task33.vercel.app` (for CORS allowlisting)
   - `NODE_ENV`: `production`
-- **MongoDB Atlas Network Access:** Add Render's outbound IP addresses from your Render service's **Connect → Outbound IP Addresses** panel.
+- **MongoDB Atlas Network Access:** Configured with Render's Ohio outbound IP ranges (`74.220.50.0/24` and `74.220.58.0/24`).
 
-### Frontend (Vercel)
+### Frontend (Vercel — `ashish-task33`)
 
+- **Live URL:** https://ashish-task33.vercel.app/
 - **Root Directory:** `frontend`
 - **Framework Preset:** Vite
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
-- **Environment Variable:** `VITE_API_BASE_URL=https://ashish-task33-api.onrender.com/api`
+- **Environment Variable:** `VITE_API_BASE_URL=https://ashish-task33.onrender.com/api`
 
 ## Project Links
 
+- **Live Frontend (Vercel):** https://ashish-task33.vercel.app/
+- **Live Backend API (Render):** https://ashish-task33.onrender.com/
 - **GitHub Repository:** https://github.com/ashishsahoo18/Ashish_Task33
-- **Backend Service (Render):** `ashish-task33-api` (`https://ashish-task33-api.onrender.com` — pending Render deployment & Atlas Network Access verification)
-- **Frontend Host (Vercel):** Pending Vercel deployment after Render backend URL is verified live
 
 ## License
 
