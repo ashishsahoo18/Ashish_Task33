@@ -1,7 +1,13 @@
 import axios from "axios";
 
+const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(
+    /\/+$/,
+    ""
+);
+
 const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+    configuredBaseUrl ||
+    (import.meta.env.DEV ? "http://localhost:5000/api" : "");
 
 const apiClient = axios.create({
     baseURL: API_BASE_URL,
@@ -9,6 +15,17 @@ const apiClient = axios.create({
     headers: {
         "Content-Type": "application/json",
     },
+});
+
+apiClient.interceptors.request.use((config) => {
+    if (!API_BASE_URL) {
+        return Promise.reject(
+            new Error(
+                "Frontend API URL is not configured. Set VITE_API_BASE_URL in your deployment environment."
+            )
+        );
+    }
+    return config;
 });
 
 export function extractErrorMessage(error, fallback = "Something went wrong") {
@@ -19,7 +36,7 @@ export function extractErrorMessage(error, fallback = "Something went wrong") {
         return "Request timed out. Please check your connection and try again.";
     }
     if (error?.request && !error?.response) {
-        return "Cannot reach the backend server. Make sure the backend is running on port 5000.";
+        return "Cannot reach the backend server. Please verify the API service is running and reachable.";
     }
     return error?.message || fallback;
 }

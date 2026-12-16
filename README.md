@@ -110,11 +110,9 @@ Install the following before running the project:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ashishsahoo18/Ashish_Task33.git
 cd Ashish_Task33
 ```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
 
 ### 2. Backend Setup
 
@@ -137,9 +135,10 @@ Add your environment variables:
 ```env
 PORT=5000
 MONGO_URL=your_mongodb_atlas_connection_string
+CLIENT_URL=http://localhost:5173
 ```
 
-Replace the placeholder with your actual MongoDB Atlas connection string.
+Replace `MONGO_URL` with your actual MongoDB Atlas connection string targeting the `Ashish_Task33` database. In production on Render, do not set `PORT` manually; Render injects it automatically, and set `CLIENT_URL` (or `CORS_ORIGINS`) to your deployed frontend origin.
 
 Start the backend development server:
 
@@ -326,13 +325,33 @@ The frontend can also be tested by creating, editing, searching, filtering, comp
 
 GitHub: https://github.com/ashishsahoo18
 
+## Deployment Configuration
+
+### Backend (Render — `ashish-task33-api`)
+
+- **Root Directory:** `backend`
+- **Runtime:** Node.js
+- **Build Command:** `npm install`
+- **Start Command:** `npm start`
+- **Environment Variables:**
+  - `MONGO_URL`: MongoDB Atlas connection string (`Ashish_Task33` database)
+  - `CLIENT_URL`: Deployed Vercel frontend URL (for CORS allowlisting)
+  - `NODE_ENV`: `production`
+- **MongoDB Atlas Network Access:** Add Render's outbound IP addresses from your Render service's **Connect → Outbound IP Addresses** panel.
+
+### Frontend (Vercel)
+
+- **Root Directory:** `frontend`
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Environment Variable:** `VITE_API_BASE_URL=https://ashish-task33-api.onrender.com/api`
+
 ## Project Links
 
-- GitHub Repository: [YOUR_GITHUB_REPOSITORY_URL](https://github.com/ashishsahoo18/Ashish_Task33)
-- Live Application: [YOUR_DEPLOYED_FRONTEND_URL](http://localhost:5173/)
-
-
-*Replace these placeholders with actual links when deployment is available.*
+- **GitHub Repository:** https://github.com/ashishsahoo18/Ashish_Task33
+- **Backend Service (Render):** `ashish-task33-api` (`https://ashish-task33-api.onrender.com` — pending Render deployment & Atlas Network Access verification)
+- **Frontend Host (Vercel):** Pending Vercel deployment after Render backend URL is verified live
 
 ## License
 

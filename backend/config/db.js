@@ -5,7 +5,9 @@ const connectDB = async () => {
     const mongoUrl = process.env.MONGO_URL;
 
     if (!mongoUrl) {
-        console.error("MongoDB Connection Failed: MONGO_URL is missing from backend/.env");
+        console.error(
+            "MongoDB Connection Failed: MONGO_URL is missing. Set it in backend/.env locally or in your host environment variables (e.g., Render)."
+        );
         process.exit(1);
     }
 
@@ -15,7 +17,10 @@ const connectDB = async () => {
     }
 
     try {
-        await mongoose.connect(mongoUrl);
+        await mongoose.connect(mongoUrl, {
+            serverSelectionTimeoutMS: 15000,
+            connectTimeoutMS: 15000,
+        });
 
         console.log("MongoDB Connected Successfully!");
     } catch (error) {
